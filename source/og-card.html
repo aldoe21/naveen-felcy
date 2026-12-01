@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Italianno&family=Marcellus&display=swap">
+<style>
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative; display: grid; grid-template-columns: 420px 1fr; align-items: center; gap: 48px; padding: 0 64px 0 88px; box-sizing: border-box;
+  background: radial-gradient(60% 70% at 72% 100%, rgba(242, 196, 109, .16), transparent 70%), linear-gradient(180deg, #070E24, #13204A);
+  color: #E9EDF6; font-family: 'EB Garamond', Georgia, serif;
+}
+.stars { position: absolute; inset: 0; }
+.stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #E6ECFF; }
+.frame { position: relative; width: 400px; height: 500px; padding: 8px; box-sizing: border-box; border-radius: 50% 50% 10px 10px / 40% 40% 10px 10px; background: linear-gradient(180deg, #FFE7A8, #E2AA4F 45%, #9C6A2A); box-shadow: 0 0 60px rgba(242, 196, 109, .35); }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px; }
+.txt { position: relative; text-align: center; display: grid; justify-items: center; gap: 6px; }
+.k { margin: 0; font: 22px 'Marcellus', serif; letter-spacing: .34em; text-transform: uppercase; color: #F2C46D; }
+.n { margin: 0; white-space: nowrap; font: 400 118px/1 'Italianno', cursive; color: #F4F6FB; text-shadow: 0 0 30px rgba(203, 211, 228, .35); }
+.n span { color: #F2C46D; font-size: .62em; }
+.d { margin: 10px 0 0; font: 26px 'Marcellus', serif; letter-spacing: .16em; text-transform: uppercase; }
+.p { margin: 0; font: italic 26px 'EB Garamond', serif; color: #A7B2CC; }
+.rule { width: 220px; height: 1px; margin: 14px 0 6px; background: linear-gradient(90deg, transparent, rgba(203, 211, 228, .6), transparent); }
+</style></head>
+<body>
+<div class="stars" id="st"></div>
+<div class="frame"><img src="../photos/gallery-1.jpg" alt=""></div>
+<div class="txt">
+  <p class="k">The Holy Matrimony of</p>
+  <p class="n">Naveen <span>&amp;</span> Felcy</p>
+  <div class="rule"></div>
+  <p class="d">Wednesday · 20 January 2027</p>
+  <p class="p">Our Lady of Assumption Church, Nellithope, Puducherry</p>
+</div>
+<script>
+let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+let h = ''; for (let i = 0; i < 70; i++) h += `<i style="left:${(r() * 1200).toFixed(0)}px;top:${(r() * 630).toFixed(0)}px;opacity:${(.2 + r() * .7).toFixed(2)};transform:scale(${(.6 + r() * 1.2).toFixed(2)})"></i>`;
+document.getElementById('st').innerHTML = h;
+</script>
+</body></html>
